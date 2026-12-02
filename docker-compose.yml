@@ -571,9 +571,11 @@ services:
   shelfmark:
     image: ghcr.io/calibrain/shelfmark:latest
     container_name: shelfmark
+    shm_size: 1g
     environment:
       PUID: ${PUID}
       PGID: ${PGID}
+      BYPASS_BROWSER_IDLE_TIMEOUT: 1800
     restart: unless-stopped
     volumes:
       - ${BOOKDROP_DIR}:/books # Default destination for book downloads
@@ -611,7 +613,8 @@ services:
       - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PRIVATE_KEY}
       # Timezone for accurate log times
       - TZ=${TZ}
-      - SERVER_COUNTRIES='United States'
+      - SERVER_COUNTRIES=United States
+      - STREAM_ONLY=on
       - FIREWALL_OUTBOUND_SUBNETS=${SUBNET}
 
   # openwebui:
