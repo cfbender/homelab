@@ -19,6 +19,9 @@ else
 fi
 
 # Backups and caches are regenerated; keep them out of the seed.
-docker run --rm -v "$src:/src:ro" -v "$dst:/dst" alpine sh -c \
+docker run --rm --name manavault-demo-reset \
+  --label dockhand.hidden=true \
+  --label dockhand.notify=false \
+  -v "$src:/src:ro" -v "$dst:/dst" alpine sh -c \
   "apk add --no-cache rsync >/dev/null && rsync -a --delete --exclude backups/ --exclude cache/ /src/ /dst/"
 echo "$(date -Is) manavault-demo ${1:---restore} done"
