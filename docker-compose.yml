@@ -410,31 +410,6 @@ services:
       traefik.http.routers.sonarr.rule: Host(`sonarr.${BASE_DOMAIN}`)
       traefik.http.services.sonarr.loadbalancer.server.port: 8989
 
-  # https://www.bazarr.media/
-  bazarr:
-    image: lscr.io/linuxserver/bazarr:latest
-    container_name: bazarr
-    restart: unless-stopped
-    environment:
-      PUID: "${PUID}"
-      PGID: "${PGID}"
-      TZ: "${TZ}"
-    volumes:
-      - "${CONFIG_DIR}/bazarr:/config"
-      - ${MEDIA_DIR}:/data
-    healthcheck:
-      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:6767/api/system/ping"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 30s
-    labels:
-      traefik.enable: "true"
-      traefik.http.routers.bazarr.tls.certresolver: prod
-      traefik.http.routers.bazarr.middlewares: hsts-header, authelia
-      traefik.http.routers.bazarr.rule: Host(`bazarr.${BASE_DOMAIN}`)
-      traefik.http.services.bazarr.loadbalancer.server.port: 6767
-
   # https://github.com/cfbender/packrat
   packrat:
     image: ghcr.io/cfbender/packrat:latest

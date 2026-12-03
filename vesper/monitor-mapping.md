@@ -1,12 +1,16 @@
 # Kuma → Vesper monitor mapping
 
+## Service removals — 2026-12-03
+
+Bazarr was removed from the stack along with its check `nuc/bazarr` (23). Vesper now validates **57 checks across 39 services** on four machines.
+
 ## Service removals and regrouping — 2026-11-13
 
-Dashy and ClipCascade were removed from the stack, along with their checks, `nuc/dashy` (28) and `nuc/clipcascade` (8). MariaDB's runtime push check (55) moved from its own `nuc/docker-mariadb` service to `nuc/grimmory`, because MariaDB holds only Grimmory's `booklore` database. Its producer path is now `nuc/grimmory/kuma-55`; its token and thresholds are unchanged. Vesper now validates **58 checks across 40 services** on four machines. Older counts below are historical.
+Dashy and ClipCascade were removed from the stack, along with their checks, `nuc/dashy` (28) and `nuc/clipcascade` (8). MariaDB's runtime push check (55) moved from its own `nuc/docker-mariadb` service to `nuc/grimmory`, because MariaDB holds only Grimmory's `booklore` database. Its producer path is now `nuc/grimmory/kuma-55`; its token and thresholds are unchanged. Vesper validated **58 checks across 40 services** on four machines at that point. Older counts below are historical.
 
 ## Current alert ownership — 2026-11-10
 
-Vesper is now the alerting authority for the **58 mapped checks across 40 services** (60 across 43 before the 2026-11-13 changes), with Telegram configured and every service's notifications enabled. The existing Kuma bot/chat credentials were transferred directly into restricted secret files without displaying their values. Telegram accepted Vesper's test at 16:19:28 UTC; this is API acceptance, not a read receipt. The owner separately confirmed successful production use.
+Vesper is now the alerting authority for the **57 mapped checks across 39 services** (60 across 43 before the 2026-11-13 and 2026-12-03 removals), with Telegram configured and every service's notifications enabled. The existing Kuma bot/chat credentials were transferred directly into restricted secret files without displaying their values. Telegram accepted Vesper's test at 16:19:28 UTC; this is API acceptance, not a read receipt. The owner separately confirmed successful production use.
 
 Kuma is retired with the owner's approval. The three remaining checks, **www (2), gateway (50) and internet (51)**, were deleted through its API; their coverage is deliberately absent until the networking layer is added. Its container and Compose service were removed, and its Proxmox timer was disabled/stopped. Vesper's producers and Telegram alerts remain active. All 33 remaining containers kept their identities/start times/restart counts; Kuma's old URL now returns 404. Stable Vesper `kuma-*` IDs are retained to preserve history.
 
@@ -72,7 +76,7 @@ Public service hostnames use the existing LAN split-DNS path and do not prove Cl
 | 19 | KVM | HTTP | `proxmox/kvm` | Candidate; grouped under Proxmox by request |
 | 21 | Radarr | HTTP | `nuc/radarr` | Candidate |
 | 22 | Sonarr | HTTP | `nuc/sonarr` | Candidate |
-| 23 | Bazarr | HTTP | `nuc/bazarr` | Candidate |
+| 23 | Bazarr | HTTP | — | Removed 2026-12-03 with the service |
 | 24 | Prowlarr | HTTP | `nuc/prowlarr` | Candidate; gluetun network namespace |
 | 25 | Shelfmark | HTTP | `nuc/shelfmark` | Candidate; gluetun network namespace |
 | 26 | Copyparty | HTTP | `nuc/copyparty` | Candidate |
