@@ -38,6 +38,10 @@ entryPoints:
           scheme: https
   websecure:
     address: ":443"
+    transport:
+      respondingTimeouts:
+        readTimeout: 600s
+        idleTimeout: 600s
     proxyProtocol:
       insecure: false
       trustedIPs:
