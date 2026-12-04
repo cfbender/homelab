@@ -592,20 +592,21 @@ services:
       - STREAM_ONLY=on
       - FIREWALL_OUTBOUND_SUBNETS=${SUBNET}
 
-  # openwebui:
-  #   image: ghcr.io/open-webui/open-webui:main
-  #   container_name: openwebui
-  #   restart: unless-stopped
-  #   environment:
-  #     OLLAMA_BASE_URL: ${OLLAMA_URL}
-  #   volumes:
-  #     - ${DATA_DIR}/openwebui:/app/backend/data
-  #   labels:
-  #     traefik.enable: "true"
-  #     traefik.http.routers.ai.tls.certresolver: prod
-  #     traefik.http.routers.ai.middlewares: hsts-header
-  #     traefik.http.routers.ai.rule: Host(`ai.${BASE_DOMAIN}`)
-  #     traefik.http.services.ai.loadbalancer.server.port: 8080
+  openwebui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: openwebui
+    restart: unless-stopped
+    environment:
+      OLLAMA_BASE_URL: ${OLLAMA_URL}
+    volumes:
+      - ${DATA_DIR}/openwebui:/app/backend/data
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: homelab_default
+      traefik.http.routers.ai.tls.certresolver: prod
+      traefik.http.routers.ai.middlewares: hsts-header
+      traefik.http.routers.ai.rule: Host(`ai.${BASE_DOMAIN}`)
+      traefik.http.services.ai.loadbalancer.server.port: 8080
 
   houndarr:
     image: ghcr.io/av1155/houndarr:latest
